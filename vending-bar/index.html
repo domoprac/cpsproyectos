@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vending-Bar — Bar Autónomo Franquiciable 24/7</title>
-  <meta name="description" content="Diseño de bar autónomo basado en máquinas de vending, coctelería automática, infraestructura IP65+ y modelo de franquicia escalable de bajo coste operativo.">
+  <title>Vending Bar Club — Bar social autosuficiente y modular</title>
+  <meta name="description" content="Vending Bar Club: núcleo de bar autosuficiente (solar, baterías y agua propia), sin personal y ampliable por módulos, para dar servicio donde el bar convencional no llega. Configurador de inversión y amortización.">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,7 +145,7 @@
       padding-bottom: 80px;
       background: 
         linear-gradient(180deg, rgba(5, 2, 9, 0.85) 0%, var(--bg-dark) 100%),
-        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        url('img/pabellon.jpg') center/cover no-repeat;
       text-align: center;
     }
 
@@ -565,6 +565,28 @@
         justify-content: center;
       }
     }
+  
+    /* ELEMENTOS DE LA VERSIÓN 2026 */
+    .concept-p { font-size: 1.05rem; margin-bottom: 20px; font-weight: 300; }
+    .figure-card { background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 20px; overflow: hidden; }
+    .figure-card img { display: block; width: 100%; height: auto; }
+    .figure-caption { font-size: 0.8rem; color: var(--text-muted); padding: 12px 18px; font-weight: 300; }
+    .price { display: block; margin-top: 14px; color: var(--cream); font-weight: 600; }
+    .table-wrap { margin-top: 50px; overflow-x: auto; }
+    .vbc-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 16px; overflow: hidden; font-size: 0.95rem; }
+    .table-caption { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .vbc-table th, .vbc-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border-dark); }
+    .vbc-table th { color: var(--neon-pink); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .vbc-table td:nth-child(3), .vbc-table td:nth-child(4) { white-space: nowrap; color: var(--cream); }
+    .vbc-table tr:last-child td { border-bottom: none; }
+    .table-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; font-weight: 300; }
+    .roadmap-dot.dot-pending { background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); }
+    .roadmap-title span.tag-pending { background: rgba(6, 182, 212, 0.12); color: #67e8f9; border-color: var(--neon-cyan); }
+    @media (max-width: 768px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .section-title { font-size: 1.8rem; }
+    }
   </style>
 </head>
 <body>
@@ -576,218 +598,270 @@
         CPS<span>Proyectos</span>
       </a>
       <div class="nav-links">
-        <a href="#concepto">El Concepto</a>
-        <a href="#componentes">Tecnología</a>
-        <a href="#timeline">Fases CPS</a>
-        <a href="../" class="nav-btn-back nav-cta">
-          <i class="fas fa-arrow-left"></i> Volver al Showcase
+        <a href="#nicho">El nicho</a>
+        <a href="#propuestas">Propuestas</a>
+        <a href="#autosuficiencia">Autosuficiencia</a>
+        <a href="#para-quien">Para quién</a>
+        <a href="__CONFIGURADOR_URL__" class="nav-cta" target="_blank" rel="noopener">
+          <i class="fas fa-sliders"></i> Configurador
         </a>
       </div>
     </div>
   </nav>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <header class="hero">
     <div class="hero-glow"></div>
     <div class="container hero-content">
       <div class="hero-badge">
-        <span></span> Modelo de Negocio Hostelero Autónomo
+        <span></span> Bar social · Autosuficiente · Modular · Sin personal
       </div>
       <h1 class="hero-title">
-        Vending-Bar: El Bar Autónomo que <span>Nunca Cierra</span>
+        Vending Bar Club: el bar que llega <span>donde el bar no llega</span>
       </h1>
       <p class="hero-subtitle">
-        Diseño de franquicia hostelera modular y antivandálica con coctelería automática, telemetría IoT, audio ambiental y control de acceso 24/7 sin personal.
+        Un núcleo de venta autosuficiente, con energía solar, baterías y agua propia, que se instala sin
+        acometidas y crece por módulos: terraza solar, ocio, salón climatizado o aseos. Pensado para que se
+        amortice en 5 años como máximo.
       </p>
       <div class="hero-actions">
-        <a href="#concepto" class="btn btn-primary">Explorar Concepto</a>
-        <a href="https://github.com/domoprac/Vending-Bar/tree/CPS" target="_blank" class="btn btn-secondary">
-          <i class="fab fa-github"></i> Rama CPS en GitHub
+        <a href="__CONFIGURADOR_URL__" class="btn btn-primary" target="_blank" rel="noopener">
+          <i class="fas fa-sliders"></i> Configura tu módulo
+        </a>
+        <a href="#propuestas" class="btn btn-secondary">
+          <i class="fas fa-cubes"></i> Ver propuestas
         </a>
       </div>
     </div>
   </header>
 
-  <!-- CONCEPTO CLAVE -->
-  <section id="concepto" class="concept-section">
-    <div class="container concept-grid">
-      <div class="concept-text">
-        <span class="section-tag">El Concepto</span>
-        <h2 class="section-title" style="margin-bottom: 24px;">Hostelería Inteligente, Descentralizada y Remota</h2>
-        <p>
-          La hostelería tradicional arrastra grandes problemas de personal, costes de alquiler rígidos y horarios limitados. El **Vending-Bar** es una alternativa diseñada bajo metodología sistémica para eliminar estas barreras.
-        </p>
-        <div class="highlight-box">
-          "Un espacio tipo bar exterior —con música, mesas, iluminación de diseño y coctelería automatizada de alta precisión— que opera 24/7 sin personal presencial, gestionado totalmente en remoto."
-        </div>
-      </div>
-      <div class="concept-visual" style="text-align: center;">
-        <!-- Mockup conceptual de cabina neon -->
-        <div style="background: radial-gradient(circle, rgba(236,72,153,0.1) 0%, transparent 70%), #0e0817; border: 1px solid var(--border-dark); border-radius: 20px; padding: 40px; box-shadow: var(--shadow-glow);">
-          <i class="fas fa-cocktail" style="font-size: 4rem; color: var(--neon-pink); margin-bottom: 20px; text-shadow: 0 0 10px var(--neon-pink);"></i>
-          <h3 style="margin-bottom: 12px; color: var(--cream);">Módulo Autónomo Franquiciable</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 300; line-height: 1.5;">
-            Cabina exterior IP65+ transportable y antivandálica. Telemetría integrada para control de stock en tiempo real y reabastecimiento logístico automatizado.
+  <!-- NICHO -->
+  <section id="nicho" class="concept-section">
+    <div class="container">
+      <div class="concept-grid">
+        <div class="concept-text">
+          <span class="section-tag">El nicho</span>
+          <h2 class="section-title" style="margin-bottom: 24px;">Servicio de bar donde no es rentable con personal</h2>
+          <p>
+            Pueblos sin bar, áreas recreativas, rutas, playas sin chiringuito, campings, polígonos con turnos de
+            noche o eventos: lugares donde a un bar convencional no le salen las cuentas o no hay red eléctrica ni agua.
+          </p>
+          <div class="highlight-box">
+            El VBC no compite con el bar del centro: ocupa el hueco que el bar no puede cubrir, cumpliendo la ley
+            de cada país.
+          </div>
+          <p>
+            La venta es automática con control de edad (credencial en la app o DNIe), pago sin efectivo y
+            telemetría remota. Un operador de vending repone, retira residuos y limpia en cada visita.
           </p>
         </div>
+        <div class="figure-card">
+          <img src="img/pabellon.jpg" alt="Render conceptual del pabellón acristalado del Vending Bar Club" loading="lazy">
+          <p class="figure-caption">Render conceptual de la versión acristalada <em>premium</em>. Los renders del núcleo modular están en preparación.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- COMPONENTES TECNOLÓGICOS -->
-  <section id="componentes" class="components-section">
+  <!-- PROPUESTAS MODULARES -->
+  <section id="propuestas" class="components-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Infraestructura IoT</span>
-        <h2 class="section-title">Componentes Clave del Sistema</h2>
+        <span class="section-tag">Propuestas modulares</span>
+        <h2 class="section-title">Un núcleo pequeño que crece cuando lo pide la demanda</h2>
       </div>
-
       <div class="components-grid">
-        
-        <!-- Coctelería -->
         <div class="comp-card">
-          <div class="comp-icon"><i class="fas fa-wine-glass-alt"></i></div>
-          <h3 class="comp-title">Coctelería Automática</h3>
-          <p class="comp-desc">Sistemas de vending inteligentes para dispensación automatizada y precisa de combinados, cócteles, bebidas y snacks, conectados en red.</p>
+          <div class="comp-icon"><i class="fas fa-cube"></i></div>
+          <h3 class="comp-title">Núcleo</h3>
+          <p class="comp-desc">Cabina de venta cerrada de ~11 m² con acceso controlado, en formato octogonal compacto o contenedor de 20' transportable entero. Cubierta solar de 4,4 kWp y baterías de 15 kWh. <strong class="price">~66.900–74.900 €</strong></p>
         </div>
-
-        <!-- Telemetría -->
-        <div class="comp-card">
-          <div class="comp-icon"><i class="fas fa-server"></i></div>
-          <h3 class="comp-title">Telemetría IoT</h3>
-          <p class="comp-desc">Monitoreo constante de stocks, control de temperatura de neveras, alarmas de intrusión y apertura/cierre de accesos automatizados.</p>
-        </div>
-
-        <!-- Audio e Iluminación -->
-        <div class="comp-card">
-          <div class="comp-icon"><i class="fas fa-music"></i></div>
-          <h3 class="comp-title">Audio y Atmósfera</h3>
-          <p class="comp-desc">Sistema de sonido inteligente y luces programables que se adaptan automáticamente a la hora del día o la afluencia de clientes.</p>
-        </div>
-
-        <!-- Seguridad -->
-        <div class="comp-card">
-          <div class="comp-icon"><i class="fas fa-shield-alt"></i></div>
-          <h3 class="comp-title">Estructura Outdoor</h3>
-          <p class="comp-desc">Módulo contenedor IP65+ con diseño antivandálico, resistente a climas adversos y preparado para instalación exterior rápida.</p>
-        </div>
-
-        <!-- Energía limpia -->
         <div class="comp-card">
           <div class="comp-icon"><i class="fas fa-solar-panel"></i></div>
-          <h3 class="comp-title">Energía Híbrida</h3>
-          <p class="comp-desc">Alimentado por paneles solares locales combinados con red eléctrica y un sistema UPS para garantizar operatividad ininterrumpida.</p>
+          <h3 class="comp-title">Terraza solar</h3>
+          <p class="comp-desc">Deck de ~25 m² con pérgola de 3 kWp: plazas sentadas y más energía a la vez, con el consumo dentro del recinto. <strong class="price">+15.200 €</strong></p>
         </div>
-
-        <!-- App Cliente -->
         <div class="comp-card">
-          <div class="comp-icon"><i class="fas fa-mobile-alt"></i></div>
-          <h3 class="comp-title">Fidelización e Identidad</h3>
-          <p class="comp-desc">Pasarela de pago y control de aforo integrado para verificar la mayoría de edad y permitir un consumo seguro e independiente.</p>
+          <div class="comp-icon"><i class="fas fa-music"></i></div>
+          <h3 class="comp-title">Ocio</h3>
+          <p class="comp-desc">Pantalla, pista LED de 2×2 m y gramola digital: el cliente elige y paga sus canciones desde el móvil, con catálogo licenciado. <strong class="price">+6.200 €</strong></p>
         </div>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-snowflake"></i></div>
+          <h3 class="comp-title">Salón climatizado</h3>
+          <p class="comp-desc">Sector acristalado de ~25 m² para invierno, noches y eventos. <strong class="price">+41.800 €</strong></p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-battery-full"></i></div>
+          <h3 class="comp-title">Energía+</h3>
+          <p class="comp-desc">+3 kWp y +10 kWh para climas con poco sol en invierno o configuraciones con salón. <strong class="price">+5.400 €</strong></p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-restroom"></i></div>
+          <h3 class="comp-title">Servicios</h3>
+          <p class="comp-desc">Aseo accesible con cambiador y agua autónoma (depósito y pluviales) donde la normativa o la estancia lo pidan. <strong class="price">+8.800 €</strong></p>
+        </div>
+      </div>
 
+      <div class="table-wrap">
+        <p class="table-caption">Tres configuraciones de partida (estimaciones con contingencia del 10 %; deben validarse con ofertas)</p>
+        <table class="vbc-table">
+          <thead>
+            <tr><th>Propuesta</th><th>Para qué</th><th>Inversión</th><th>Clientes/día para amortizar en 5 años*</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A · Núcleo + Terraza solar</strong></td><td>Prototipo recomendado: autosuficiente y ampliable</td><td>~90.100 €</td><td>118</td></tr>
+            <tr><td><strong>B · Contenedor nómada</strong></td><td>Eventos, festivales y temporadas</td><td>~66.900 €</td><td>95</td></tr>
+            <tr><td><strong>C · Octógono <em>premium</em></strong></td><td>Plazas urbanas e imagen de marca</td><td>~137.500 €</td><td>168</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">* Con operación directa por un operador de vending y carta completa. Con una cuota del anfitrión de 600 €/mes, la Propuesta A amortiza en 5 años con unos 86 clientes/día.</p>
       </div>
     </div>
   </section>
 
-  <!-- DINÁMICA DE SISTEMAS / FORRESTER -->
-  <section class="sistemic-section">
-    <div class="container sistemic-grid">
-      <div class="sistemic-visual">
-        <div class="loop-flow">
-          <div class="flow-step">
-            <i class="fas fa-store"></i>
-            <span>Instalación de Nodo Vending Bar en ubicación exterior.</span>
-          </div>
-          <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
-          
-          <div class="flow-step">
-            <i class="fas fa-coins"></i>
-            <span>Bajo coste de mantenimiento ➔ Retorno financiero rápido.</span>
-          </div>
-          <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
-
-          <div class="flow-step">
-            <i class="fas fa-network-wired"></i>
-            <span>Expansión de red (Franquiciabilidad) ➔ Creación de nuevos nodos.</span>
-          </div>
-          <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
-
-          <div class="flow-step">
-            <i class="fas fa-truck-loading"></i>
-            <span>Logística unificada ➔ Reducción de costes de suministro por volumen.</span>
+  <!-- AUTOSUFICIENCIA -->
+  <section id="autosuficiencia" class="sistemic-section">
+    <div class="container">
+      <div class="sistemic-grid">
+        <div>
+          <span class="section-tag">Nuestra ventaja</span>
+          <h2 class="section-title" style="margin-bottom: 24px;">Autosuficiente: se instala donde no hay red</h2>
+          <p class="concept-p">
+            El núcleo consume unos 12 kWh/día porque no lleva climatización. Con la terraza solar suma 7,4 kWp, y
+            según los datos de PVGIS (Comisión Europea) produce el doble de lo que consume a lo largo del año en
+            Galicia.
+          </p>
+          <p class="concept-p">
+            En diciembre y enero la producción baja en el norte. El sistema lo compensa gestionando cargas o con el
+            módulo Energía+. Con el agua pasa lo mismo: depósito propio y recogida de pluviales para el módulo de
+            servicios.
+          </p>
+        </div>
+        <div class="sistemic-visual">
+          <div class="loop-flow">
+            <div class="flow-step"><i class="fas fa-sun"></i> Cubierta y pérgola solares: 4,4 + 3 kWp</div>
+            <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+            <div class="flow-step"><i class="fas fa-car-battery"></i> Baterías LiFePO4: 15 kWh (ampliables)</div>
+            <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+            <div class="flow-step"><i class="fas fa-droplet"></i> Agua: depósito propio y pluviales</div>
+            <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+            <div class="flow-step"><i class="fas fa-location-dot"></i> Instalable sin acometidas: rutas, playas, pueblos, eventos</div>
           </div>
         </div>
-      </div>
-      
-      <div class="sistemic-text">
-        <span class="section-tag">Análisis de Forrester</span>
-        <h2 class="section-title" style="margin-bottom: 24px;">El Bucle de la Expansión de Red</h2>
-        <p>
-          Bajo la dinámica de sistemas, el Vending-Bar está modelado para evitar la saturación de ubicaciones individuales mediante un bucle de refuerzo **R1 (Expansión de red)**.
-        </p>
-        <p style="color: var(--text-muted); font-weight: 300;">
-          Los bajos costes de explotación permiten amortizar el módulo en plazos inferiores a 12 meses. Los beneficios de los primeros nodos se reinvierten en la fabricación y logística de nuevas ubicaciones, logrando economías de escala en el suministro y mantenimiento.
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- LAS 5 FASES ACADÉMICAS -->
-  <section id="timeline" class="roadmap-section">
+  <!-- LEY POR PAÍS -->
+  <section class="components-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Complejidad Sistémica</span>
-        <h2 class="section-title">Estructura del Proyecto Metodológico</h2>
+        <span class="section-tag">Cumpliendo la ley de cada país</span>
+        <h2 class="section-title">El mismo núcleo, con la carta que permite cada lugar</h2>
       </div>
-
-      <div class="roadmap-timeline">
-        
-        <div class="roadmap-item">
-          <div class="roadmap-dot"></div>
-          <h4 class="roadmap-title">Fase 1: Definición del problema <span>Completado</span></h4>
-          <p class="roadmap-desc">Modelado del sector hostelero y análisis causa-raíz de las ineficiencias de costes fijos en establecimientos tradicionales.</p>
+      <div class="components-grid">
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-martini-glass-citrus"></i></div>
+          <h3 class="comp-title">Carta completa</h3>
+          <p class="comp-desc">Combinados, cerveza, vino y refrescos, con verificación automática de edad. Donde la ley lo permite: Italia y Bélgica (lectura de documento) y Galicia (control efectivo de la edad, con informe jurídico previo).</p>
         </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-dot"></div>
-          <h4 class="roadmap-title">Fase 2: Fenomenología y Complejidad <span>Completado</span></h4>
-          <p class="roadmap-desc">Mapeo de actores involucrados (Ayuntamientos, Distribuidores, Franquiciados, Clientes) y definición de restricciones regulatorias.</p>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-beer-mug-empty"></i></div>
+          <h3 class="comp-title">Cerveza y vino</h3>
+          <p class="comp-desc">Sin destilados ni combinados con destilado, como exige Alemania para las máquinas expendedoras.</p>
         </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-dot"></div>
-          <h4 class="roadmap-title">Fase 3: Análisis de la Realidad <span>Completado</span></h4>
-          <p class="roadmap-desc">Diagramado causal Forrester y simulación de variables de inventario, telemetría y tiempos de reposición logística.</p>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-mug-hot"></i></div>
+          <h3 class="comp-title">Bar-cafetería sin alcohol</h3>
+          <p class="comp-desc">Café, snacks y refrescos donde el alcohol en máquinas está prohibido, como en Navarra. Mantiene el servicio social en pueblos sin bar.</p>
         </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-dot"></div>
-          <h4 class="roadmap-title">Fase 4: Innovación y Soluciones <span>Completado</span></h4>
-          <p class="roadmap-desc">Diseño detallado de la infraestructura antivandálica, app del cliente y pasarela de dispensación automática.</p>
-        </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-dot"></div>
-          <h4 class="roadmap-title">Fase 5: Plan de Franquiciabilidad <span>Completado</span></h4>
-          <p class="roadmap-desc">Estrategias de comunicación para comercialización de licencias y manual de mantenimiento predictivo de proveedores.</p>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- CTA SECCIÓN -->
+  <!-- PARA QUIÉN -->
+  <section id="para-quien" class="concept-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Para quién</span>
+        <h2 class="section-title">Un modelo para cada perfil</h2>
+      </div>
+      <div class="components-grid grid-4">
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-landmark"></i></div>
+          <h3 class="comp-title">Ayuntamientos y diputaciones</h3>
+          <p class="comp-desc">Recuperar el bar en pueblos sin bar como servicio social. El módulo puede financiarse con ayudas a bares rurales o con programas contra la despoblación, y se cede en concesión a un operador: el ayuntamiento no gestiona personal.</p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-truck-ramp-box"></i></div>
+          <h3 class="comp-title">Operadores de vending</h3>
+          <p class="comp-desc">Invertir y operar el módulo dentro de sus rutas de reposición. Sin comisión de franquicia intermedia, la Propuesta A amortiza en 5 años con ~118 clientes/día.</p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-campground"></i></div>
+          <h3 class="comp-title">Anfitriones</h3>
+          <p class="comp-desc">Campings, áreas de servicio, puertos, promotores u operadores de carga: un servicio de bar sin inversión ni personal a cambio de una cuota mensual. Con 600 €/mes, el módulo amortiza en 5 años con ~86 clientes/día.</p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><i class="fas fa-industry"></i></div>
+          <h3 class="comp-title">Fabricantes integradores</h3>
+          <p class="comp-desc">Licencia del diseño, la ingeniería y el software del VBC para fabricarlo y comercializarlo en serie, con pago inicial y royalty por módulo operativo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADO -->
+  <section class="roadmap-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Estado del proyecto</span>
+        <h2 class="section-title">De la idea al piloto</h2>
+      </div>
+      <div class="roadmap-timeline">
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <h3 class="roadmap-title">Análisis CPS y diseño por capas <span>Completado</span></h3>
+          <p class="roadmap-desc">Problema, dinámica sistémica, variables, creatividad y estrategia; especificación en 4 capas (energía, estructura, dispensación y control) y presupuesto detallado.</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <h3 class="roadmap-title">Revisión de viabilidad y propuestas modulares <span>Completado</span></h3>
+          <p class="roadmap-desc">Normativa por país, competencia, modelos de explotación y rediseño modular con el objetivo de amortizar en 5 años como máximo.</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot dot-pending"></div>
+          <h3 class="roadmap-title">Validación <span class="tag-pending">En curso</span></h3>
+          <p class="roadmap-desc">Informe jurídico en la ubicación piloto, ofertas de fabricación, propuestas de operadores de vending y estudio de demanda.</p>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot dot-pending"></div>
+          <h3 class="roadmap-title">Piloto <span class="tag-pending">Próximo</span></h3>
+          <p class="roadmap-desc">Primer módulo en la ubicación con mejores condiciones; candidatas: Galicia y el sur de Italia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
   <section class="cta-section">
     <div class="container">
       <div class="cta-box">
-        <h2 class="cta-title">¿Interesado en la hostelería autónoma?</h2>
+        <h2 class="cta-title">Configura tu Vending Bar Club</h2>
         <p class="cta-text">
-          Explora la documentación del proyecto, los diagramas causales y las variables técnicas completas en nuestro repositorio oficial de código abierto.
+          Elige núcleo, módulos, carta y modelo de explotación, y comprueba la inversión, la amortización y el
+          balance energético mensual de tu ubicación.
         </p>
-        <a href="https://github.com/domoprac/Vending-Bar" target="_blank" class="btn btn-primary">
-          <i class="fab fa-github"></i> Repositorio en GitHub
-        </a>
+        <div class="hero-actions">
+          <a href="__CONFIGURADOR_URL__" class="btn btn-primary" target="_blank" rel="noopener">
+            <i class="fas fa-sliders"></i> Abrir el configurador
+          </a>
+          <a href="https://github.com/domoprac/Vending-Bar" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fab fa-github"></i> Documentación del proyecto
+          </a>
+        </div>
+        <p class="table-note" style="margin-top: 24px;">Las cifras son estimaciones construidas a partir del presupuesto del prototipo; sirven para comparar opciones y deben validarse con ofertas reales.</p>
       </div>
     </div>
   </section>
@@ -795,16 +869,14 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div class="footer-logo">
-        CPS<span>Proyectos</span>
-      </div>
+      <div class="footer-logo">CPS<span>Proyectos</span></div>
       <div class="footer-links">
-        <a href="#concepto">El Bar</a>
-        <a href="#componentes">Tecnología</a>
-        <a href="https://github.com/domoprac/Vending-Bar" target="_blank">GitHub</a>
+        <a href="../">Showcase</a>
+        <a href="__CONFIGURADOR_URL__" target="_blank" rel="noopener">Configurador</a>
+        <a href="https://github.com/domoprac/Vending-Bar" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div class="footer-copyright">
-        &copy; 2026 CPS Proyectos. Desarrollado por la Comunidad CPS y la organización domoprac. Proyecto académico bajo metodología Complex Problem Solving.
+        Vending Bar Club · Proyecto de CPS Proyectos desarrollado con la metodología Complex Problem Solving.
       </div>
     </div>
   </footer>
