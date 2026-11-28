@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Rehabilitación — Optimización Financiera y Energética | CPS Proyectos</title>
+  <meta name="description" content="Herramienta de cálculo financiero para optimizar partidas de obra, subvenciones públicas y plazos de amortización en el acondicionamiento de vivienda.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #f5f6f3;
+      --bg-surface: #ebede7;
+      --bg-card: #ffffff;
+      --bg-ink: #0e1716;
+      --text-primary: #0e1716;
+      --text-muted: #465350;
+      --text-on-ink: #f5f6f3;
+      --text-on-ink-muted: #b5c0bc;
+      --accent: #0f5c4a;
+      --accent-hover: #0a4436;
+      --accent-soft: rgba(15, 92, 74, 0.08);
+      --hairline: rgba(14, 23, 22, 0.14);
+      --hairline-strong: rgba(14, 23, 22, 0.26);
+      --hairline-on-ink: rgba(245, 246, 243, 0.16);
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --dur: 180ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    /* NAV */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(245, 246, 243, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--dur) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      width: 42px;
+      height: 42px;
+      padding: 10px;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-toggle-bar {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-primary);
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background-color: var(--accent);
+      color: #ffffff !important;
+      border: 1px solid var(--accent);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur) var(--ease-out);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--bg-surface);
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      font-size: 0.86rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: clamp(48px, 6vw, 84px) 0;
+      border-bottom: 1px solid var(--hairline);
+      background:
+        radial-gradient(circle at 80% 18%, rgba(15, 92, 74, 0.08) 0%, rgba(245, 246, 243, 0) 55%),
+        linear-gradient(180deg, #eff1ec 0%, var(--bg-page) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-media {
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: clamp(60px, 7vw, 96px) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-surface {
+      background-color: var(--bg-surface);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 20px 48px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* COMPARISON TABLE */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      font-weight: 600;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    .cee-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .table-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* DARK CPS BAND */
+    .method-section {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+      border-bottom: none;
+    }
+
+    .method-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .method-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .method-intro h2 {
+      color: var(--text-on-ink);
+    }
+
+    .method-intro p {
+      color: var(--text-on-ink-muted);
+    }
+
+    .method-pillars {
+      border-top: 1px solid var(--hairline-on-ink);
+    }
+
+    .method-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline-on-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .method-item h3 {
+      color: var(--text-on-ink);
+    }
+
+    .method-item p {
+      font-size: 0.93rem;
+      color: var(--text-on-ink-muted);
+    }
+
+    /* CTA BAND */
+    .cta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-strong);
+      padding: clamp(28px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 56ch;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 32px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .section-head,
+      .method-layout,
+      .cta-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px clamp(20px, 4vw, 48px) 24px;
+        background: var(--bg-page);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .nav-links.is-open {
+        display: flex;
+      }
+      .grid-3,
+      .grid-4,
+      .hero-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a href="../" class="brand">CPS <span>Proyectos</span></a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#problema">El problema</a>
+        <a href="#capacidades">Modelo</a>
+        <a href="#escenarios">Escenarios</a>
+        <a href="#dinamica-cps">Dinámica CPS</a>
+        <a href="#para-quien">Para quién</a>
+        <a href="https://simulador-rehabilitacion-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn-primary nav-cta">
+          Abrir Simulador
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">En producción · Vivienda y economía</p>
+        <h1>Simulador de Rehabilitación</h1>
+        <p class="hero-lead">
+          Herramienta de cálculo financiero para optimizar partidas de obra, subvenciones públicas y plazos de amortización en el acondicionamiento de vivienda.
+        </p>
+        <div class="hero-actions">
+          <a href="https://simulador-rehabilitacion-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Abrir el Simulador
+          </a>
+          <a href="#escenarios" class="btn-secondary">
+            Ver escenarios reales
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <strong>4 regímenes</strong>
+            <span>NextGen, PREE 5000, Foral y Manual</span>
+          </div>
+          <div class="metric-item">
+            <strong>25 años</strong>
+            <span>Flujo de caja, Payback, VAN y TIR</span>
+          </div>
+          <div class="metric-item">
+            <strong>6 paquetes</strong>
+            <span>Optimizador automático de obra</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="img/rehabilitacion_hero.jpg"
+          alt="Vivienda tradicional española rehabilitada energéticamente con fachada mineral aislada, ventanas eficientes y paneles solares integrados"
+          loading="eager"
+        >
+      </div>
+    </div>
+  </header>
+
+  <section id="problema" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Por qué un presupuesto plano por m² induce a error</h2>
+        <p class="section-intro">
+          Decidir una rehabilitación solo por el coste bruto por metro cuadrado oculta los tres factores que determinan si una obra es financieramente viable para el propietario.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-kicker">1 · Elegibilidad real</span>
+          <h3>Partidas energéticas vs. habitabilidad</h3>
+          <p>
+            Las reformas interiores (baños, fontanería, acabados) aumentan la inversión inicial pero no computan en las bases de subvención ni en el ahorro energético ni en la deducción IRPF.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">2 · Saltos EPNR y fiscalidad</span>
+          <h3>Tramos, topes y base neta de IRPF</h3>
+          <p>
+            Las ayudas públicas saltan al superar umbrales del 30 %, 45 % o 60 % de ahorro en Energía Primaria No Renovable, y la deducción IRPF solo aplica sobre la inversión pagada tras descontar subvenciones.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-kicker">3 · Brecha de tesorería</span>
+          <h3>Liquidez puente hasta el cobro</h3>
+          <p>
+            La obra se abona al ejecutarla en el Año 0, mientras las ayudas llegan entre 12 y 24 meses después. Cuantificar esa liquidez puente evita bloqueos financieros a mitad de proyecto.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capacidades" class="section section-surface">
+    <div class="container">
+      <div class="section-head">
+        <h2>Capacidades del motor financiero y energético</h2>
+        <p class="section-intro">
+          Arquitectura modular en Python y FastAPI que separa la lógica de cálculo de la interfaz web y valida cada hipótesis sin cajas negras.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Editor de 7 partidas de obra</h3>
+          <p>SATE/insuflado en fachada, cubierta, ventanas RPT bajo emisivas, aerotermia, ventilación con recuperador, fotovoltaica y habitabilidad no elegible.</p>
+        </article>
+        <article class="card">
+          <h3>Modelo energético multiplicativo</h3>
+          <p>Calcula reducción combinada de demanda y EPNR por zona climática CTE (A–E) y letra inicial (G–A) evitando sumar porcentajes por encima del 100 %.</p>
+        </article>
+        <article class="card">
+          <h3>Ayudas, CAEs e impuestos locales</h3>
+          <p>Integra subvención principal, bono de autoconsumo solar, monetización de CAEs, deducción IRPF (20/40/60 %) y bonificaciones de ICIO e IBI.</p>
+        </article>
+        <article class="card">
+          <h3>Préstamo francés y flujo a 25 años</h3>
+          <p>Modela porcentaje financiado, tipo de interés, plazo, inflación energética anual, reposición de inversor FV en el año 12, Payback, VAN y TIR.</p>
+        </article>
+        <article class="card">
+          <h3>Optimizador multi-escenario</h3>
+          <p>Compara 6 combinaciones realistas frente a la selección actual y destaca el escenario de menor Payback, mayor VAN y máxima cobertura.</p>
+        </article>
+        <article class="card">
+          <h3>Informe imprimible y Catastro</h3>
+          <p>Genera diagnóstico ejecutivo, checklist cronológico de trámites (CEE previo/final, pagos trazables, Renta), export/import JSON y asistente catastral opcional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="escenarios" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cuatro escenarios base verificados</h2>
+        <p class="section-intro">
+          Resultados directos del motor en producción para cuatro tipologías de vivienda y marcos regulatorios distintos.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Escenario preconfigurado</th>
+              <th>Marco aplicado</th>
+              <th class="num">Inversión bruta</th>
+              <th class="num">Ayudas + fiscales</th>
+              <th class="num">Inversión neta</th>
+              <th class="num">Salto CEE / EPNR</th>
+              <th class="num">Payback</th>
+              <th class="num">VAN (25 a)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vivienda Rural Unifamiliar (120 m²)</strong></td>
+              <td>Rural / Reto Demográfico · Zona D</td>
+              <td class="num">47.255 €</td>
+              <td class="num">38.721 € (81,9 %)</td>
+              <td class="num"><strong>8.534 €</strong></td>
+              <td class="num"><span class="cee-tag">F → B · -79,6 %</span></td>
+              <td class="num">1,5 años</td>
+              <td class="num">79.094 €</td>
+            </tr>
+            <tr>
+              <td><strong>Piso Urbano en Bloque (85 m²)</strong></td>
+              <td>España General NextGen · Zona C</td>
+              <td class="num">14.345 €</td>
+              <td class="num">11.022 € (76,8 %)</td>
+              <td class="num"><strong>3.324 €</strong></td>
+              <td class="num"><span class="cee-tag">E → C · -53,3 %</span></td>
+              <td class="num">3,2 años</td>
+              <td class="num">19.990 €</td>
+            </tr>
+            <tr>
+              <td><strong>Unifamiliar Eficiente + FV 5,5 kWp (150 m²)</strong></td>
+              <td>España General NextGen · Zona E</td>
+              <td class="num">60.930 €</td>
+              <td class="num">35.413 € (58,1 %)</td>
+              <td class="num"><strong>25.517 €</strong></td>
+              <td class="num"><span class="cee-tag">G → C · -81,6 %</span></td>
+              <td class="num">1,3 años</td>
+              <td class="num">130.099 €</td>
+            </tr>
+            <tr>
+              <td><strong>Reforma Integral + Habitabilidad (110 m²)</strong></td>
+              <td>Régimen Foral Navarra · Zona D</td>
+              <td class="num">60.929 €</td>
+              <td class="num">36.098 € (59,2 %)</td>
+              <td class="num"><strong>24.830 €</strong></td>
+              <td class="num"><span class="cee-tag">F → B · -79,6 %</span></td>
+              <td class="num">1,8 años</td>
+              <td class="num">55.576 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        Cifras orientativas generadas con los parámetros por defecto de cada preset en el motor de producción; edita superficies, precios unitarios y financiación directamente en el simulador.
+      </p>
+    </div>
+  </section>
+
+  <section id="dinamica-cps" class="section method-section">
+    <div class="container method-layout">
+      <div class="method-intro">
+        <h2>Dinámica sistémica CPS</h2>
+        <p>
+          El proyecto generaliza el prototipo inicial <code>domoprac/santacara-presupuestos</code> aplicando las 5 fases de Complex Problem Solving para modelar los acoplamientos reales entre obra, normativa y flujo de caja.
+        </p>
+        <p>
+          En lugar de un porcentaje plano por letra, el simulador captura el equilibrio entre bucles de refuerzo que disparan la rentabilidad y bucles de compensación que frenan la liquidez.
+        </p>
+      </div>
+
+      <div class="method-pillars">
+        <div class="method-item">
+          <h3>Bucle R1 · Efecto escalón de subvención</h3>
+          <p>Combinar envolvente y bomba de calor supera umbrales críticos de ahorro EPNR y multiplica la intensidad de ayuda y la deducción fiscal.</p>
+        </div>
+        <div class="method-item">
+          <h3>Bucle B1 · Rendimientos decrecientes y topes</h3>
+          <p>El cálculo multiplicativo y los topes máximos por vivienda detectan cuándo añadir otra partida alarga el payback marginal en lugar de mejorarlo.</p>
+        </div>
+        <div class="method-item">
+          <h3>Bucle B2 · Liquidez puente y regla IRPF</h3>
+          <p>Mide la exposición máxima de caja antes de cobrar subvenciones diferidas y descuenta la ayuda de la base deducible en IRPF para evitar sobreestimaciones.</p>
+        </div>
+        <div class="method-item">
+          <h3>Bucle R2 · Ahorro energético compuesto</h3>
+          <p>Proyecta el ahorro térmico, eléctrico y fotovoltaico con inflación energética a 25 años para comparar Payback simple, descontado, VAN y TIR.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien" class="section section-surface">
+    <div class="container">
+      <div class="section-head">
+        <h2>Un instrumento para cada perfil de decisión</h2>
+        <p class="section-intro">
+          Diseñado para aportar transparencia financiera antes de pedir presupuestos definitivos o comprometer financiación.
+        </p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <h3>Propietarios</h3>
+          <p>Evaluar qué partidas amortizan antes, cuánto dinero hay que adelantar y si conviene financiar parte de la obra.</p>
+        </article>
+        <article class="card">
+          <h3>Técnicos y agentes rehabilitadores</h3>
+          <p>Comparar paquetes de intervención en segundos y entregar al cliente un informe con checklist administrativo.</p>
+        </article>
+        <article class="card">
+          <h3>Ayuntamientos rurales</h3>
+          <p>Simular la recuperación de vivienda municipal bajo PREE 5000 o líneas autonómicas ajustando bonificaciones de ICIO e IBI.</p>
+        </article>
+        <article class="card">
+          <h3>Inversores patrimoniales</h3>
+          <p>Separar CAPEX energético subvencionable de reforma interior para analizar rentabilidad neta (VAN y TIR) por activo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Calcula y optimiza tu rehabilitación en tiempo real</h2>
+          <p>
+            Ajusta partidas de obra, cambia el régimen de ayudas, simula financiación y descarga el informe ejecutivo listo para imprimir.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://simulador-rehabilitacion-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Abrir el Simulador de Rehabilitación
+          </a>
+          <a href="https://github.com/domoprac/santacara-presupuestos" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Repositorio y Análisis CPS
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="../" class="brand">CPS <span>Proyectos</span></a>
+      <div class="footer-links">
+        <a href="../">Catálogo CPS</a>
+        <a href="https://simulador-rehabilitacion-production.up.railway.app" target="_blank" rel="noopener noreferrer">Simulador en producción</a>
+        <a href="https://github.com/domoprac/santacara-presupuestos" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p>Simulador de Rehabilitación · Metodología Complex Problem Solving</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("nav-toggle");
+      const navLinks = document.getElementById("nav-links");
+      if (toggle && navLinks) {
+        toggle.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
