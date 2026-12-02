@@ -8,26 +8,31 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-page: #f5f6f3;
-      --bg-surface: #ebede7;
+      --bg-page: #faf7f2;
+      --bg-surface: #f1ebe1;
       --bg-card: #ffffff;
-      --bg-ink: #0e1716;
-      --text-primary: #0e1716;
-      --text-muted: #465350;
-      --text-on-ink: #f5f6f3;
-      --text-on-ink-muted: #b5c0bc;
-      --accent: #0f5c4a;
-      --accent-hover: #0a4436;
-      --accent-soft: rgba(15, 92, 74, 0.08);
-      --hairline: rgba(14, 23, 22, 0.14);
-      --hairline-strong: rgba(14, 23, 22, 0.26);
-      --hairline-on-ink: rgba(245, 246, 243, 0.16);
-      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-ink: #162133;
+      --text-primary: #17202e;
+      --text-muted: #556173;
+      --text-on-ink: #faf7f2;
+      --text-on-ink-muted: #cbd5e1;
+      --accent: #b84a27;
+      --accent-hover: #96381b;
+      --accent-soft: rgba(184, 74, 39, 0.10);
+      --cobalt: #1e4b7a;
+      --hairline: rgba(23, 32, 46, 0.12);
+      --hairline-strong: rgba(23, 32, 46, 0.24);
+      --hairline-on-ink: rgba(250, 247, 242, 0.16);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 4px 18px rgba(22, 33, 51, 0.05);
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
       --dur: 180ms;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -75,9 +80,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(245, 246, 243, 0.96);
+      background-color: rgba(250, 247, 242, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      border-top: 3px solid var(--accent);
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -151,6 +157,7 @@
       background-color: var(--accent);
       color: #ffffff !important;
       border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
       font-family: var(--font-body);
       font-size: 0.94rem;
       font-weight: 600;
@@ -173,6 +180,7 @@
       background-color: #ffffff;
       color: var(--text-primary);
       border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
       font-family: var(--font-body);
       font-size: 0.94rem;
       font-weight: 600;
@@ -194,9 +202,12 @@
     .hero {
       padding: clamp(48px, 6vw, 84px) 0;
       border-bottom: 1px solid var(--hairline);
-      background:
-        radial-gradient(circle at 80% 18%, rgba(15, 92, 74, 0.08) 0%, rgba(245, 246, 243, 0) 55%),
-        linear-gradient(180deg, #eff1ec 0%, var(--bg-page) 100%);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 82% 20%, rgba(184, 74, 39, 0.10) 0%, rgba(250, 247, 242, 0) 52%),
+        linear-gradient(to right, rgba(22, 33, 51, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 33, 51, 0.035) 1px, transparent 1px);
+      background-size: auto, 44px 44px, 44px 44px;
     }
 
     .hero-grid {
@@ -261,6 +272,8 @@
 
     .hero-media {
       border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
       background: var(--bg-surface);
       aspect-ratio: 16 / 9;
       overflow: hidden;
@@ -325,6 +338,8 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
       padding: 22px;
       display: flex;
       flex-direction: column;
@@ -350,6 +365,8 @@
       overflow-x: auto;
       background: var(--bg-card);
       border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
     }
 
     table {
@@ -446,6 +463,9 @@
     .cta-box {
       background: var(--bg-card);
       border: 1px solid var(--hairline-strong);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
       padding: clamp(28px, 4vw, 48px);
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) auto;
@@ -674,8 +694,8 @@
           <p>Compara 6 combinaciones realistas frente a la selección actual y destaca el escenario de menor Payback, mayor VAN y máxima cobertura.</p>
         </article>
         <article class="card">
-          <h3>Informe imprimible y Catastro</h3>
-          <p>Genera diagnóstico ejecutivo, checklist cronológico de trámites (CEE previo/final, pagos trazables, Renta), export/import JSON y asistente catastral opcional.</p>
+          <h3>Asistente conversacional y Catastro</h3>
+          <p>Consulta en lenguaje natural con cálculo preliminar gratuito, detección de datos faltantes, validación catastral y desbloqueo de informe completo.</p>
         </article>
       </div>
     </div>
@@ -756,31 +776,31 @@
   <section id="dinamica-cps" class="section method-section">
     <div class="container method-layout">
       <div class="method-intro">
-        <h2>Dinámica sistémica CPS</h2>
+        <h2>Fundamentos CPS aplicados</h2>
         <p>
-          El proyecto generaliza el prototipo inicial <code>domoprac/santacara-presupuestos</code> aplicando las 5 fases de Complex Problem Solving para modelar los acoplamientos reales entre obra, normativa y flujo de caja.
+          El Simulador de Rehabilitación aplica la metodología <strong>Complex Problem Solving (CPS)</strong> en cinco fases: parte de la definición del problema financiero-energético raíz (<em>Why × 5</em>), delimita actores y variables de stock y flujo (Forrester) y formaliza las restricciones antes de calcular.
         </p>
         <p>
-          En lugar de un porcentaje plano por letra, el simulador captura el equilibrio entre bucles de refuerzo que disparan la rentabilidad y bucles de compensación que frenan la liquidez.
+          En lugar de estimaciones planas por m², el modelo equilibra bucles de refuerzo que multiplican la rentabilidad y bucles de compensación que acotan topes legales y liquidez puente.
         </p>
       </div>
 
       <div class="method-pillars">
         <div class="method-item">
+          <h3>Fase 1 · Problema raíz, actores y límites</h3>
+          <p>Separa inversión energética elegible de obra de habitabilidad y coordina objetivos de propietario, técnico certificador, administración y financiación.</p>
+        </div>
+        <div class="method-item">
           <h3>Bucle R1 · Efecto escalón de subvención</h3>
-          <p>Combinar envolvente y bomba de calor supera umbrales críticos de ahorro EPNR y multiplica la intensidad de ayuda y la deducción fiscal.</p>
+          <p>Combinar envolvente y bomba de calor supera umbrales críticos de ahorro EPNR (30 % / 45 % / 60 %) y multiplica la intensidad de ayuda y la deducción IRPF.</p>
         </div>
         <div class="method-item">
-          <h3>Bucle B1 · Rendimientos decrecientes y topes</h3>
-          <p>El cálculo multiplicativo y los topes máximos por vivienda detectan cuándo añadir otra partida alarga el payback marginal en lugar de mejorarlo.</p>
+          <h3>Bucle B1 y B2 · Topes, liquidez puente e IRPF neto</h3>
+          <p>El cálculo multiplicativo evita sobreestimar ahorros &gt;100 %, respeta topes máximos, mide la caja necesaria antes de cobrar ayudas (meses 12–24) y descuenta la subvención de la base IRPF.</p>
         </div>
         <div class="method-item">
-          <h3>Bucle B2 · Liquidez puente y regla IRPF</h3>
-          <p>Mide la exposición máxima de caja antes de cobrar subvenciones diferidas y descuenta la ayuda de la base deducible en IRPF para evitar sobreestimaciones.</p>
-        </div>
-        <div class="method-item">
-          <h3>Bucle R2 · Ahorro energético compuesto</h3>
-          <p>Proyecta el ahorro térmico, eléctrico y fotovoltaico con inflación energética a 25 años para comparar Payback simple, descontado, VAN y TIR.</p>
+          <h3>Fase 3 y Bucle R2 · Stocks, flujos y ahorro compuesto</h3>
+          <p>Proyecta flujo acumulado, capital vivo del préstamo y ahorro energético con inflación a 25 años para evaluar Payback simple, descontado, VAN y TIR.</p>
         </div>
       </div>
     </div>
