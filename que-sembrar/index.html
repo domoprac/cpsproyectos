@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qué sembrar — Inteligencia Multicultivo, PAC Europea y Riesgo Asegurador | CPS Proyectos</title>
+  <meta name="description" content="Herramienta de decisión agronómica y financiera en España (piloto Navarra): compara cultivos con y sin PAC PEPAC, genera el dossier PDF de Solicitud Única y calcula el riesgo climático para aseguradoras.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #f7f5ee;
+      --bg-surface: #eeeae0;
+      --bg-card: #ffffff;
+      --bg-ink: #1b251c;
+      --text-primary: #1c241d;
+      --text-muted: #525e54;
+      --text-on-ink: #f7f5ee;
+      --text-on-ink-muted: #cbd5c9;
+      --accent: #3d6328;
+      --accent-hover: #2c491c;
+      --accent-wheat: #a66b14;
+      --accent-wheat-soft: rgba(166, 107, 20, 0.11);
+      --accent-green-soft: rgba(61, 99, 40, 0.10);
+      --hairline: rgba(28, 36, 29, 0.13);
+      --hairline-strong: rgba(28, 36, 29, 0.25);
+      --hairline-on-ink: rgba(247, 245, 238, 0.16);
+      --radius-md: 6px;
+      --radius-sm: 4px;
+      --shadow-card: 0 2px 8px rgba(28, 36, 29, 0.04);
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    /* NAV */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(247, 245, 238, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-right: 14px;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: normal;
+      text-align: center;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: clamp(44px, 6vw, 84px) 0 clamp(44px, 5vw, 72px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 4vw, 52px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-wheat);
+      background-color: var(--accent-wheat-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.3vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .hero-meta-strip strong {
+      color: var(--text-primary);
+    }
+
+    .hero-figure {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: clamp(48px, 6vw, 84px) 0;
+    }
+
+    .section-surface {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* TABLE */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    th {
+      background-color: var(--bg-surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-green-soft);
+      color: var(--accent);
+    }
+
+    .pill-wheat {
+      background-color: var(--accent-wheat-soft);
+      color: #6b4308;
+    }
+
+    .callout-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-wheat-soft);
+      border-left: 4px solid var(--accent-wheat);
+      font-size: 0.92rem;
+    }
+
+    /* DARK BAND */
+    .dark-band {
+      background-color: var(--bg-ink);
+      color: var(--text-on-ink);
+    }
+
+    .dark-band .section-head p {
+      color: var(--text-on-ink-muted);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pillar {
+      border-top: 1px solid var(--hairline-on-ink);
+      padding-top: 16px;
+    }
+
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .pillar p {
+      font-size: 0.92rem;
+      color: var(--text-on-ink-muted);
+    }
+
+    .mono-inline {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+    }
+
+    /* FINAL CTA */
+    .cta-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: clamp(24px, 4vw, 38px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 26px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .cards-grid,
+      .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Navegación del proyecto Qué sembrar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="../" class="back-link">&larr; CPS Proyectos</a>
+        <a href="#inicio" class="brand">
+          Qué sembrar <span class="brand-tag">España · PAC + Seguros</span>
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="#modulos">Módulos</a>
+        <a href="#ejemplo-real">Caso real Navarra</a>
+        <a href="#metodologia">Arquitectura MCP</a>
+        <a href="https://que-sembrar-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Piloto Navarra 3101–3107 · PEPAC 2023–2027</span>
+        <h1>Qué sembrar en cada parcela con PAC, clima y riesgo asegurador verificados</h1>
+        <p class="hero-lead">
+          Plataforma de decisión multicultivo para agricultores, cooperativas, gestores de la PAC y entidades aseguradoras en España. Cruza catastro oficial SIGPAC, series climáticas diarias ERA5-Land, idoneidad de 11 cultivos, baremos PEPAC (ABRS, CRISS y ecorregímenes) y convocatorias europeas BDNS/DG AGRI.
+        </p>
+        <div class="hero-actions">
+          <a href="https://que-sembrar-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir aplicación en vivo</a>
+          <a href="https://github.com/domoprac/que-sembrar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Repositorio en GitHub</a>
+        </div>
+        <div class="hero-meta-strip">
+          <span><strong>11</strong> cultivos canónicos (secano y regadío)</span>
+          <span><strong>7</strong> comarcas MAPA calibradas en Navarra</span>
+          <span><strong>PDF</strong> Solicitud Única PAC + SHA-256</span>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="../img/que_sembrar.jpg" alt="Parcelas agrícolas de secano en Navarra Media alternando cereal de invierno y plantaciones leñosas">
+        <figcaption class="hero-caption">
+          Navarra Media (Comarca 3105 · Región PAC 06): evaluación simultánea de herbáceos y leñosos bajo clima actual y escenario IPCC SSP5-8.5.
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section section-surface" id="modulos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cuatro módulos operativos conectados en tiempo real a cps-agro-mcp</h2>
+        <p>Toda lógica agronómica, fiscalidad PAC y cálculo de riesgo corre en servidor MCP auditable (<span class="mono-inline">Data Quality Gate SHA-256</span>), sin lógica duplicada en el navegador.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <p class="card-kicker">01 · Multicultivo y Sigpac</p>
+          <h3>¿Qué sembrar según suelo, clima y agua?</h3>
+          <p>
+            Resuelve referencias catastrales SEC o códigos forales de Navarra (p. ej. <span class="mono-inline">31-191-11-108</span>) multirrecinto, calcula el índice de idoneidad (0–100) y compara margen neto EAC con y sin PAC.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">02 · Gestores y Cooperativas PAC</p>
+          <h3>Dossier Solicitud Única PAC en PDF</h3>
+          <p>
+            Calcula ABRS separado, CRISS no lineal exacto por explotación, ecorregímenes P3/P6, ayudas asociadas, requisitos BCAM y convocatorias BDNS activas, con exportación binaria PDF ReportLab verificada.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">03 · Aseguradoras y Peritos</p>
+          <h3>Scoring climático indicativo AAL y P95</h3>
+          <p>
+            Estima severidad por peligro (sequía, helada, pedrisco, ola de calor), pérdida anual esperada (AAL), siniestro severo P95, delta 2050 y prima orientativa con subvención ENESA/CCAA y aviso regulatorio DGSFP.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">04 · Fondos Europeos</p>
+          <h3>Subvenciones PAC Europea (BDNS + DG AGRI)</h3>
+          <p>
+            Integra indicadores macroagrarios de la Comisión Europea (17 Estados miembros) junto con convocatorias FEAGA, FEADER y PEPAC actualizadas desde la Base de Datos Nacional de Subvenciones.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ejemplo-real">
+    <div class="container">
+      <div class="section-head">
+        <h2>Caso real verificado: Navarra Media (Comarca 3105 · 35 ha · Secano)</h2>
+        <p>Comparativa observada en producción con explotación de 35 ha, ecorregímenes activos y región PEPAC FEGA <span class="mono-inline">06</span>:</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cultivo</th>
+              <th>Idoneidad</th>
+              <th>EAC sin PAC</th>
+              <th>PAC incremental</th>
+              <th>EAC con PAC</th>
+              <th>Prima neta seguro ref.</th>
+              <th>Lectura estratégica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pistacho</strong> <span class="mono-inline">PIS</span></td>
+              <td>81.7 / 100</td>
+              <td>365.14 €/ha/año</td>
+              <td>+164.86 €/ha/año</td>
+              <td><strong>530.00 €/ha/año</strong></td>
+              <td>101.52 €/ha</td>
+              <td><span class="pill">Ganador con PAC</span></td>
+            </tr>
+            <tr>
+              <td><strong>Colza</strong> <span class="mono-inline">COLZA</span></td>
+              <td>77.8 / 100</td>
+              <td>398.60 €/ha/año</td>
+              <td>+107.86 €/ha/año</td>
+              <td>506.46 €/ha/año</td>
+              <td>28.40 €/ha</td>
+              <td><span class="pill pill-wheat">Ganador sin PAC</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cebada</strong> <span class="mono-inline">CEBADA</span></td>
+              <td>82.1 / 100</td>
+              <td>236.27 €/ha/año</td>
+              <td>+107.86 €/ha/año</td>
+              <td>344.13 €/ha/año</td>
+              <td>22.48 €/ha</td>
+              <td>Mayor idoneidad climática · Riesgo 45.3/100</td>
+            </tr>
+            <tr>
+              <td><strong>Trigo blando</strong> <span class="mono-inline">TRIGO</span></td>
+              <td>80.5 / 100</td>
+              <td>223.36 €/ha/año</td>
+              <td>+107.86 €/ha/año</td>
+              <td>331.22 €/ha/año</td>
+              <td>24.39 €/ha</td>
+              <td>Alternativa herbácea estable en rotación P3</td>
+            </tr>
+            <tr>
+              <td><strong>Almendro</strong> <span class="mono-inline">ALM</span></td>
+              <td>80.2 / 100</td>
+              <td>-110.94 €/ha/año</td>
+              <td>+164.86 €/ha/año</td>
+              <td>53.92 €/ha/año</td>
+              <td>53.13 €/ha</td>
+              <td>Mayor prima por helada primaveral en secano</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-bar">
+        <strong>Conclusión del modelo para Cebada en Comarca 3105:</strong> sin ayudas gana Colza (<span class="mono-inline">398.60 €/ha/año</span>), pero los ecorregímenes P6 de cubierta vegetal en leñosos (<span class="mono-inline">+164.86 €/ha</span>) invierten el ranking a favor del Pistacho (<span class="mono-inline">530.00 €/ha/año</span>). Para aseguradoras, la Cebada presenta riesgo compuesto <span class="mono-inline">45.3/100</span> (Sequía <span class="mono-inline">73.4</span>, Pedrisco <span class="mono-inline">54.6</span>) con AAL <span class="mono-inline">16.37%</span> y P95 <span class="mono-inline">46.4%</span>.
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-band" id="metodologia">
+    <div class="container">
+      <div class="section-head">
+        <h2>Arquitectura desacoplada y auditabilidad Complex Problem Solving</h2>
+        <p>Misma separación limpia que el resto del ecosistema CPS: interfaz ligera en repositorio propio conectada a un núcleo MCP validado.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <h3>Frontend desacoplado</h3>
+          <p>
+            FastAPI + JS puro en <span class="mono-inline">domoprac/que-sembrar</span>. La clave de acceso <span class="mono-inline">CPS_AGRO_MCP_API_KEY</span> reside únicamente en servidor Railway, sin exponerse en navegador ni Git.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Motor MCP v2 verificado</h3>
+          <p>
+            Consume las 7 nuevas herramientas españolas y europeas de <span class="mono-inline">cps-agro-mcp</span> sobre DuckDB en memoria y Parquets validados por Data Quality Gate (<span class="mono-inline">0 errores</span>).
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Trazabilidad documental</h3>
+          <p>
+            Cada dossier PDF de Solicitud Única PAC y cada respuesta JSON incluyen huella SHA-256 del manifiesto vigente y disclaimers normativos RD 1048/2022 y DGSFP.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Prueba ahora el simulador con tu parcela de Navarra</h2>
+          <p>Introduce una comarca MAPA o resuelve un recinto SIGPAC oficial para comparar rentabilidad EAC, generar tu PDF Solicitud Única y consultar las convocatorias PAC activas.</p>
+        </div>
+        <a href="https://que-sembrar-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir Qué sembrar</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 CPS Proyectos · Qué sembrar (<span class="mono-inline">domoprac/que-sembrar</span>)</p>
+      <div class="footer-links">
+        <a href="../">Portada CPS Proyectos</a>
+        <a href="https://que-sembrar-production.up.railway.app" target="_blank" rel="noopener noreferrer">Aplicación en vivo</a>
+        <a href="https://github.com/domoprac/que-sembrar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../agro/">Agricultura Resiliente IA</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
